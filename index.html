@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Diary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<header class="brand">
+    <div>
+        <p>AI-inspired skincare assistant</p>
+        <h1>🌸 Glow Diary 🌸</h1>
+        <span>Your Personal Skincare Companion</span>
+    </div>
+</header>
+
+<main class="app">
+
+    <!-- PROFILE -->
+    <section class="profile">
+        <h2>Create Your Skin Profile</h2>
+
+        <label>Name</label>
+        <input name="name" type="text" placeholder="Enter your name">
+
+        <label>Age</label>
+        <input name="age" type="number" value="20">
+
+        <label>Skin Type</label>
+        <select name="skin_type">
+            <option>Combination</option>
+            <option>Oily</option>
+            <option>Dry</option>
+            <option>Sensitive</option>
+        </select>
+
+        <label>Main Concern</label>
+        <select name="concern">
+            <option>Acne</option>
+            <option>Pigmentation</option>
+            <option>Anti-aging</option>
+            <option>None</option>
+        </select>
+
+        <label>Budget</label>
+        <select name="budget">
+            <option>Medium</option>
+            <option>Low</option>
+            <option>High</option>
+        </select>
+
+        <button type="button" onclick="generate()">Generate</button>
+    </section>
+
+    <!-- REPORT -->
+    <section class="report">
+
+        <div class="report-head">
+            <h2>Your Skincare Routine</h2>
+            <div class="score"><strong>86</strong>/100</div>
+        </div>
+
+        <div id="output"></div>
+
+    </section>
+
+</main>
+
+<script>
+function getField(name) {
+    return document.querySelector('[name="' + name + '"]');
+}
+
+function generate() {
+
+    var name = getField("name").value || "Friend";
+    var age = parseInt(getField("age").value) || 20;
+    var skinType = getField("skin_type").value;
+    var concern = getField("concern").value;
+    var budget = getField("budget").value;
+
+    var cleanserMap = {
+        Oily: "Gel cleanser with salicylic acid",
+        Dry: "Cream cleanser with ceramides",
+        Combination: "Balanced foaming cleanser",
+        Sensitive: "Fragrance-free gentle cleanser"
+    };
+
+    var moisturizerMap = {
+        Oily: "Oil-free gel moisturizer",
+        Dry: "Rich hydrating cream",
+        Combination: "Light lotion moisturizer",
+        Sensitive: "Soothing barrier cream"
+    };
+
+    var cleanser = cleanserMap[skinType];
+    var moisturizer = moisturizerMap[skinType];
+
+    var serum = "Hydrating serum";
+
+    if (concern === "Acne") serum = "Niacinamide + Salicylic Acid serum";
+    if (concern === "Pigmentation") serum = "Vitamin C serum";
+    if (concern === "Anti-aging") serum = "Retinol serum";
+
+    var html =
+        "<h3>Hello " + name + " 👋</h3>" +
+        "<p>Age: " + age + "</p>" +
+        "<p>Skin Type: " + skinType + "</p>" +
+        "<hr>" +
+        "<h3>Morning Routine</h3>" +
+        "<p>Cleanser: " + cleanser + "</p>" +
+        "<p>Serum: " + serum + "</p>" +
+        "<p>Moisturizer: " + moisturizer + "</p>" +
+        "<p>Sunscreen: SPF 50</p>" +
+        "<hr>" +
+        "<h3>Night Routine</h3>" +
+        "<p>Cleanser: " + cleanser + "</p>" +
+        "<p>Serum: " + serum + "</p>" +
+        "<p>Moisturizer: " + moisturizer + "</p>";
+
+    document.getElementById("output").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
